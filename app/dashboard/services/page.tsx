@@ -1,3 +1,4 @@
+import { formatCOP } from "@/lib/utils"
 import { getCurrentProfessional } from "@/lib/auth"
 import { getServices } from "@/lib/db"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -66,7 +67,7 @@ export default async function ServicesPage() {
                         {service.duration_minutes} min
                       </span>
                       <span className="font-medium text-foreground">
-                        ${(service.price_cents / 100).toLocaleString("es-MX")} {service.currency}
+                        {formatCOP(service.price_cents)} COP
                       </span>
                     </div>
                   </div>

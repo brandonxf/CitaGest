@@ -1,3 +1,4 @@
+import { formatCOP } from "@/lib/utils"
 import { getCurrentProfessional } from "@/lib/auth"
 import { getBookings } from "@/lib/db"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -96,7 +97,7 @@ export default async function BookingsPage() {
                             {format(new Date(booking.end_datetime), "HH:mm")}
                           </p>
                           <p className="text-sm font-medium text-foreground mt-1">
-                            ${(booking.service_price / 100).toLocaleString("es-MX")} MXN
+                            {formatCOP(booking.service_price)} COP
                           </p>
                         </div>
                       </div>

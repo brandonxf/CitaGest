@@ -2,21 +2,20 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { 
-  LayoutDashboard, 
-  Calendar, 
-  Clock, 
-  Users, 
+import {
+  LayoutDashboard,
+  Calendar,
+  Clock,
+  Users,
   Settings,
   ExternalLink,
   LogOut,
   Briefcase,
   Menu,
-  X
+  CalendarCheck,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { cn } from "@/lib/utils"
 import { useState } from "react"
 import { logoutAction } from "@/app/actions/auth"
@@ -33,93 +32,113 @@ interface DashboardSidebarProps {
   professional: Professional
 }
 
-const navigation = [
+const menu = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { name: "Reservas", href: "/dashboard/bookings", icon: Calendar },
   { name: "Servicios", href: "/dashboard/services", icon: Briefcase },
   { name: "Disponibilidad", href: "/dashboard/availability", icon: Clock },
   { name: "Clientes", href: "/dashboard/clients", icon: Users },
-  { name: "Configuración", href: "/dashboard/settings", icon: Settings },
 ]
+
+function Logo() {
+  return (
+    <Link href="/dashboard" className="flex items-center gap-2.5">
+      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+        <CalendarCheck className="h-5 w-5" />
+      </span>
+      <span className="text-xl font-semibold tracking-tight text-foreground">CitaGest</span>
+    </Link>
+  )
+}
 
 function SidebarContent({ professional }: DashboardSidebarProps) {
   const pathname = usePathname()
-  
-  const handleLogout = async () => {
-    await logoutAction()
-  }
+
+  const isActive = (href: string) =>
+    pathname === href || (href !== "/dashboard" && pathname.startsWith(href))
+
+  const itemClass = (active: boolean) =>
+    cn(
+      "relative flex items-center gap-3 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors",
+      active
+        ? "text-primary"
+        : "text-muted-foreground hover:text-foreground"
+    )
 
   return (
-    <div className="flex flex-col h-full">
-      {/* Logo */}
-      <div className="px-6 py-5 border-b border-border">
-        <Link href="/dashboard" className="text-xl font-semibold tracking-tight text-foreground">
-          CitaGest
-        </Link>
+    <div className="flex h-full flex-col">
+      <div className="px-6 pb-6 pt-7">
+        <Logo />
       </div>
 
-      {/* Navigation */}
-      <nav className="flex-1 px-3 py-4 space-y-1">
-        {navigation.map((item) => {
-          const isActive = pathname === item.href || 
-            (item.href !== "/dashboard" && pathname.startsWith(item.href))
-          
-          return (
-            <Link
-              key={item.name}
-              href={item.href}
-              className={cn(
-                "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
-                isActive
-                  ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
-              )}
-            >
-              <item.icon className="h-5 w-5" />
-              {item.name}
-            </Link>
-          )
-        })}
+      <nav className="flex-1 overflow-y-auto">
+        <p className="px-6 pb-2 text-xs font-medium tracking-wide text-muted-foreground">MENÚ</p>
+        <div className="space-y-1">
+          {menu.map((item) => {
+            const active = isActive(item.href)
+            return (
+              <Link key={item.name} href={item.href} className={cn(itemClass(active), "mx-0 pl-6")}>
+                {active && (
+                  <span className="absolute left-0 top-1/2 h-8 w-1 -translate-y-1/2 rounded-r-full bg-primary" />
+                )}
+                <item.icon className="h-[18px] w-[18px]" />
+                {item.name}
+              </Link>
+            )
+          })}
+        </div>
+
+        <p className="px-6 pb-2 pt-8 text-xs font-medium tracking-wide text-muted-foreground">GENERAL</p>
+        <div className="space-y-1">
+          <Link
+            href="/dashboard/settings"
+            className={cn(itemClass(isActive("/dashboard/settings")), "pl-6")}
+          >
+            {isActive("/dashboard/settings") && (
+              <span className="absolute left-0 top-1/2 h-8 w-1 -translate-y-1/2 rounded-r-full bg-primary" />
+            )}
+            <Settings className="h-[18px] w-[18px]" />
+            Configuración
+          </Link>
+          <Link
+            href={`/${professional.slug}`}
+            target="_blank"
+            className={cn(itemClass(false), "pl-6")}
+          >
+            <ExternalLink className="h-[18px] w-[18px]" />
+            Ver mi página
+          </Link>
+          <button
+            type="button"
+            onClick={() => logoutAction()}
+            className={cn(itemClass(false), "w-full pl-6 text-left")}
+          >
+            <LogOut className="h-[18px] w-[18px]" />
+            Cerrar sesión
+          </button>
+        </div>
       </nav>
 
-      {/* Public Page Link */}
-      <div className="px-3 py-2">
-        <Link
-          href={`/${professional.slug}`}
-          target="_blank"
-          className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
-        >
-          <ExternalLink className="h-5 w-5" />
-          Ver mi página
-        </Link>
-      </div>
-
-      {/* User */}
-      <div className="px-3 py-4 border-t border-border">
-        <div className="flex items-center gap-3 px-3 py-2">
-          <Avatar className="h-9 w-9">
-            <AvatarFallback className="bg-primary/10 text-primary text-sm font-medium">
-              {professional.name.split(" ").map(n => n[0]).join("").slice(0, 2).toUpperCase()}
-            </AvatarFallback>
-          </Avatar>
-          <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium text-foreground truncate">
-              {professional.name}
-            </p>
-            <p className="text-xs text-muted-foreground truncate">
-              {professional.profession || professional.email}
-            </p>
-          </div>
+      {/* Promo card */}
+      <div className="p-3">
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[oklch(0.36_0.16_264)] to-[oklch(0.2_0.1_264)] p-4 text-white">
+          <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full border-[18px] border-white/10" />
+          <div className="pointer-events-none absolute -bottom-10 right-4 h-28 w-28 rounded-full border-[14px] border-white/5" />
+          <span className="relative flex h-7 w-7 items-center justify-center rounded-full bg-white/15">
+            <CalendarCheck className="h-3.5 w-3.5" />
+          </span>
+          <p className="relative mt-3 text-base font-semibold leading-tight">
+            Comparte tu página de reservas
+          </p>
+          <p className="relative mt-1 text-xs text-white/70">Tus clientes agendan en segundos</p>
+          <Link
+            href={`/${professional.slug}`}
+            target="_blank"
+            className="relative mt-4 flex h-10 items-center justify-center rounded-full bg-primary text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            Abrir mi página
+          </Link>
         </div>
-        <Button
-          variant="ghost"
-          size="sm"
-          className="w-full mt-2 justify-start gap-3 text-muted-foreground hover:text-foreground"
-          onClick={handleLogout}
-        >
-          <LogOut className="h-4 w-4" />
-          Cerrar Sesión
-        </Button>
       </div>
     </div>
   )
@@ -130,31 +149,28 @@ export function DashboardSidebar({ professional }: DashboardSidebarProps) {
 
   return (
     <>
-      {/* Mobile Header */}
-      <div className="lg:hidden fixed top-0 left-0 right-0 z-40 bg-background border-b border-border">
+      {/* Mobile header */}
+      <div className="fixed left-0 right-0 top-0 z-40 border-b border-border bg-background lg:hidden">
         <div className="flex items-center justify-between px-4 py-3">
-          <Link href="/dashboard" className="text-xl font-semibold tracking-tight">
-            CitaGest
-          </Link>
+          <Logo />
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon">
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="p-0 w-64">
+            <SheetContent side="left" className="w-72 p-0">
+              <SheetTitle className="sr-only">Menú</SheetTitle>
               <SidebarContent professional={professional} />
             </SheetContent>
           </Sheet>
         </div>
       </div>
-      <div className="lg:hidden h-14" />
+      <div className="h-14 lg:hidden" />
 
-      {/* Desktop Sidebar */}
-      <aside className="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-64 lg:flex-col">
-        <div className="flex flex-col flex-1 bg-card border-r border-border">
-          <SidebarContent professional={professional} />
-        </div>
+      {/* Desktop sidebar */}
+      <aside className="sticky top-4 hidden h-[calc(100vh-2rem)] w-64 shrink-0 rounded-3xl bg-muted/60 lg:block">
+        <SidebarContent professional={professional} />
       </aside>
     </>
   )

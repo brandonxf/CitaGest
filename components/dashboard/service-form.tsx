@@ -110,7 +110,7 @@ export function ServiceForm({ service }: ServiceFormProps) {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="price">Precio (MXN)</Label>
+              <Label htmlFor="price">Precio (COP)</Label>
               <Input
                 id="price"
                 name="price"

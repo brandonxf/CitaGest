@@ -355,7 +355,7 @@ export default function HomePage() {
                   <div className="mt-2 flex items-center justify-between p-4 bg-primary/5 rounded-xl border border-primary/10">
                     <div>
                       <p className="text-xs text-muted-foreground">Ingresos hoy</p>
-                      <p className="text-2xl font-bold text-foreground mt-0.5">$3,400 <span className="text-sm font-medium text-muted-foreground">MXN</span></p>
+                      <p className="text-2xl font-bold text-foreground mt-0.5">$340.000 <span className="text-sm font-medium text-muted-foreground">COP</span></p>
                     </div>
                     <div className="text-right">
                       <p className="text-xs text-emerald-600 font-semibold">↑ 12% vs ayer</p>
@@ -448,8 +448,8 @@ export default function HomePage() {
                 <h3 className="text-lg font-bold text-primary-foreground">Pro</h3>
                 <p className="text-sm text-primary-foreground/70 mt-1">Para profesionales serios</p>
                 <div className="mt-4 flex items-baseline gap-1">
-                  <span className="text-4xl font-bold text-primary-foreground">$199</span>
-                  <span className="text-sm text-primary-foreground/70">MXN / mes</span>
+                  <span className="text-4xl font-bold text-primary-foreground">$49.900</span>
+                  <span className="text-sm text-primary-foreground/70">COP / mes</span>
                 </div>
               </div>
               <ul className="space-y-3 mb-8">

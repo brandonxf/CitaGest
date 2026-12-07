@@ -1,3 +1,4 @@
+import { formatCOP } from "@/lib/utils"
 import { getCurrentProfessional } from "@/lib/auth"
 import { getClients, getBookings } from "@/lib/db"
 import { Card, CardContent } from "@/components/ui/card"
@@ -81,8 +82,8 @@ export default async function ClientsPage() {
                       </span>
                       <span className="text-muted-foreground">
                         <span className="font-medium text-foreground">
-                          ${(client.totalSpent / 100).toLocaleString("es-MX")}
-                        </span> MXN total
+                          {formatCOP(client.totalSpent)}
+                        </span> COP total
                       </span>
                       {client.lastBooking && (
                         <span className="flex items-center gap-1 text-muted-foreground">

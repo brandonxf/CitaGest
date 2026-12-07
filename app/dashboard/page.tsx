@@ -164,7 +164,7 @@ export default async function DashboardPage() {
             Dashboard
           </h1>
           <p className="mt-1.5 text-sm capitalize text-muted-foreground">
-            {format(now, "EEEE, d 'de' MMMM", { locale: es })} · Hola, {professional.name.split(" ")[0]}
+            {format(now, "EEEE, d 'de' MMMM", { locale: es })} · Hola, {professional.name.replace(/^(dra?\.?)\s+/i, "").split(" ")[0]}
           </p>
         </div>
         <div className="flex gap-3">
@@ -239,8 +239,8 @@ export default async function DashboardPage() {
               const h = d.count === 0 ? 55 : 35 + (d.count / maxCount) * 65
               const isMax = d.count > 0 && d.count === maxCount && !d.isToday
               return (
-                <div key={i} className="flex flex-1 flex-col items-center gap-2">
-                  <div className="relative flex w-full flex-1 items-end">
+                <div key={i} className="flex h-full flex-1 flex-col items-center gap-2">
+                  <div className="relative flex w-full flex-1 items-end justify-center">
                     {d.count > 0 && (
                       <span className="absolute left-1/2 z-10 -translate-x-1/2 rounded bg-muted px-1.5 text-[10px] font-medium text-foreground"
                         style={{ bottom: `calc(${h}% + 4px)` }}>
@@ -249,7 +249,7 @@ export default async function DashboardPage() {
                     )}
                     <div
                       className={cn(
-                        "w-full rounded-full",
+                        "w-full max-w-12 rounded-full",
                         d.count === 0 && "border border-foreground/10",
                         d.isToday && d.count > 0 && "bg-[oklch(0.7_0.13_255)]",
                         isMax && "bg-[oklch(0.28_0.12_264)]",

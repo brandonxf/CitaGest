@@ -12,6 +12,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { formatCOP } from "@/lib/utils"
 
 const DAYS_ES = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"]
 const DAYS_FULL = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"]
@@ -110,64 +111,60 @@ export function PublicProfileClient({ professional, services, availability }: Pr
   const initials = professional.name.split(" ").map((w: string) => w[0]).join("").substring(0, 2).toUpperCase()
 
   return (
-    <main className="max-w-5xl mx-auto px-4 sm:px-6">
+    <div className="space-y-4">
 
       {/* ── HERO del profesional ── */}
-      <div className="relative py-12 sm:py-16">
-        {/* Fondo decorativo */}
-        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full bg-primary/6 blur-3xl" />
-        </div>
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[oklch(0.5_0.19_264)] to-[oklch(0.28_0.13_264)] p-6 text-white sm:p-10">
+        <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full border-[28px] border-white/10" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-24 left-1/3 h-56 w-56 rounded-full border-[22px] border-white/5" />
 
-        <div className="relative flex flex-col sm:flex-row items-start sm:items-center gap-6">
-          {/* Avatar */}
+        <div className="relative flex flex-col items-start gap-6 sm:flex-row sm:items-center">
           <div className="relative shrink-0">
-            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-primary shadow-xl shadow-primary/20 flex items-center justify-center overflow-hidden">
+            <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-3xl bg-white/15 ring-4 ring-white/20 sm:h-28 sm:w-28">
               {professional.avatar_url ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={professional.avatar_url} alt={professional.name} className="w-full h-full object-cover" />
+                <img src={professional.avatar_url} alt={professional.name} className="h-full w-full object-cover" />
               ) : (
-                <span className="text-2xl sm:text-3xl font-bold text-primary-foreground">{initials}</span>
+                <span className="text-3xl font-semibold text-white sm:text-4xl">{initials}</span>
               )}
             </div>
-            <div className="absolute -bottom-1.5 -right-1.5 w-6 h-6 bg-emerald-500 rounded-full border-2 border-background flex items-center justify-center">
-              <div className="w-2 h-2 bg-white rounded-full" />
+            <div className="absolute -bottom-1.5 -right-1.5 flex h-6 w-6 items-center justify-center rounded-full border-2 border-[oklch(0.4_0.17_264)] bg-emerald-400">
+              <div className="h-2 w-2 rounded-full bg-white" />
             </div>
           </div>
 
-          {/* Info */}
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="text-2xl sm:text-3xl font-bold text-foreground">{professional.name}</h1>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-100 rounded-full">
-                <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full" />
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{professional.name}</h1>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-medium backdrop-blur">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
                 Disponible
               </span>
             </div>
             {professional.profession && (
-              <p className="mt-1 text-base text-muted-foreground font-medium">{professional.profession}</p>
+              <p className="mt-1.5 text-base font-medium text-white/85">{professional.profession}</p>
             )}
             {professional.description && (
-              <p className="mt-3 text-sm text-muted-foreground leading-relaxed max-w-xl">{professional.description}</p>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/70">{professional.description}</p>
             )}
-            <div className="mt-4 flex items-center gap-4 text-xs text-muted-foreground">
-              <span className="flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5" />
+            <div className="mt-5 flex flex-wrap items-center gap-2 text-xs">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5">
+                <Calendar className="h-3.5 w-3.5" />
                 {services.length} {services.length === 1 ? "servicio" : "servicios"}
               </span>
               {professional.phone && (
-                <span className="flex items-center gap-1.5">
-                  <Phone className="w-3.5 h-3.5" />
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5">
+                  <Phone className="h-3.5 w-3.5" />
                   {professional.phone}
                 </span>
               )}
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* ── CONTENIDO PRINCIPAL ── */}
-      <div className="pb-16">
+      <div className="rounded-3xl bg-card p-5 sm:p-8">
 
         {/* Stepper */}
         {step !== "success" && (
@@ -215,17 +212,17 @@ export function PublicProfileClient({ professional, services, availability }: Pr
             ) : (
               <div className="grid sm:grid-cols-2 gap-4">
                 {services.map((svc, i) => {
-                  const colors = ["bg-indigo-500", "bg-violet-500", "bg-sky-500", "bg-emerald-500", "bg-amber-500", "bg-rose-500"]
+                  const colors = ["bg-primary", "bg-[oklch(0.7_0.13_255)]", "bg-[oklch(0.28_0.12_264)]", "bg-[oklch(0.6_0.12_220)]"]
                   const color = colors[i % colors.length]
                   return (
                     <button
                       key={svc.id}
                       onClick={() => handleSelectService(svc)}
-                      className="group relative text-left p-5 bg-card border border-border rounded-2xl hover:border-primary/25 hover:shadow-lg hover:shadow-primary/8 transition-all duration-200 overflow-hidden"
+                      className="group relative overflow-hidden rounded-3xl bg-muted/50 p-5 text-left transition-all duration-200 hover:bg-primary/5 hover:shadow-md"
                     >
                       <div aria-hidden className="absolute top-0 right-0 w-24 h-24 rounded-full bg-primary/3 -translate-y-8 translate-x-8 group-hover:scale-150 transition-transform duration-500" />
                       <div className="relative">
-                        <div className={`w-9 h-9 ${color} rounded-xl flex items-center justify-center mb-3 shadow-sm`}>
+                        <div className={`w-10 h-10 ${color} rounded-2xl flex items-center justify-center mb-3 shadow-sm`}>
                           <Clock className="w-4 h-4 text-white" />
                         </div>
                         <p className="font-semibold text-foreground group-hover:text-primary transition-colors">{svc.name}</p>
@@ -243,7 +240,7 @@ export function PublicProfileClient({ professional, services, availability }: Pr
                             {svc.price_cents === 0 ? (
                               <span className="text-emerald-600">Gratis</span>
                             ) : (
-                              `$${(svc.price_cents / 100).toLocaleString("es-CO")}`
+                              formatCOP(svc.price_cents)
                             )}
                           </span>
                         </div>
@@ -275,7 +272,7 @@ export function PublicProfileClient({ professional, services, availability }: Pr
                 <span className="font-medium text-foreground">{selectedService.name}</span>
                 <span className="text-muted-foreground">· {selectedService.duration_minutes} min</span>
                 {selectedService.price_cents > 0 && (
-                  <span className="text-muted-foreground">· ${(selectedService.price_cents / 100).toLocaleString("es-CO")}</span>
+                  <span className="text-muted-foreground">· {formatCOP(selectedService.price_cents)}</span>
                 )}
               </div>
             </div>
@@ -286,12 +283,12 @@ export function PublicProfileClient({ professional, services, availability }: Pr
             </div>
 
             {/* Calendario */}
-            <div className="bg-card border border-border rounded-2xl p-5 mb-5">
+            <div className="bg-muted/50 rounded-3xl p-5 mb-5">
               <div className="flex items-center justify-between mb-4">
                 <button
                   onClick={() => { setWeekOffset(w => Math.max(0, w - 1)); setSelectedDate(null) }}
                   disabled={weekOffset === 0}
-                  className="w-8 h-8 rounded-lg hover:bg-muted transition-colors disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center"
+                  className="w-9 h-9 rounded-full bg-card hover:bg-card/70 transition-colors disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -300,7 +297,7 @@ export function PublicProfileClient({ professional, services, availability }: Pr
                 </p>
                 <button
                   onClick={() => { setWeekOffset(w => w + 1); setSelectedDate(null) }}
-                  className="w-8 h-8 rounded-lg hover:bg-muted transition-colors flex items-center justify-center"
+                  className="w-9 h-9 rounded-full bg-card hover:bg-card/70 transition-colors flex items-center justify-center"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -318,9 +315,9 @@ export function PublicProfileClient({ professional, services, availability }: Pr
                       key={day.toISOString()}
                       onClick={() => { if (hasSlots) { setSelectedDate(day); setSelectedTime(null) } }}
                       disabled={!hasSlots}
-                      className={`relative flex flex-col items-center py-2.5 rounded-xl text-xs font-medium transition-all
+                      className={`relative flex flex-col items-center py-2.5 rounded-2xl text-xs font-medium transition-all
                         ${isSelected
-                          ? "bg-primary text-primary-foreground shadow-md shadow-primary/25 scale-105"
+                          ? "bg-gradient-to-b from-primary to-[oklch(0.32_0.15_264)] text-primary-foreground shadow-md shadow-primary/25 scale-105"
                           : hasSlots
                             ? "hover:bg-primary/8 text-foreground cursor-pointer"
                             : "text-muted-foreground/30 cursor-not-allowed"
@@ -356,7 +353,7 @@ export function PublicProfileClient({ professional, services, availability }: Pr
                       <button
                         key={time}
                         onClick={() => handleSelectSlot(time)}
-                        className="py-2.5 text-sm font-semibold rounded-xl border border-border bg-card hover:border-primary hover:bg-primary hover:text-primary-foreground hover:shadow-sm hover:shadow-primary/20 transition-all"
+                        className="py-2.5 text-sm font-semibold rounded-full border border-transparent bg-muted/60 hover:border-primary hover:bg-primary hover:text-primary-foreground hover:shadow-sm hover:shadow-primary/20 transition-all"
                       >
                         {time}
                       </button>
@@ -403,7 +400,7 @@ export function PublicProfileClient({ professional, services, availability }: Pr
                       <User className="w-3.5 h-3.5 text-muted-foreground" /> Nombre completo
                     </Label>
                     <Input id="name" required value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
-                      placeholder="Tu nombre completo" className="h-10 bg-muted/40 border-border/80" />
+                      placeholder="Tu nombre completo" className="h-11 rounded-full border-transparent bg-muted/50 px-4" />
                   </div>
 
                   <div className="space-y-1.5">
@@ -411,7 +408,7 @@ export function PublicProfileClient({ professional, services, availability }: Pr
                       <Mail className="w-3.5 h-3.5 text-muted-foreground" /> Correo electrónico
                     </Label>
                     <Input id="email" type="email" required value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
-                      placeholder="tu@correo.com" className="h-10 bg-muted/40 border-border/80" />
+                      placeholder="tu@correo.com" className="h-11 rounded-full border-transparent bg-muted/50 px-4" />
                   </div>
 
                   <div className="space-y-1.5">
@@ -420,7 +417,7 @@ export function PublicProfileClient({ professional, services, availability }: Pr
                       Teléfono <span className="text-muted-foreground font-normal ml-1">(opcional)</span>
                     </Label>
                     <Input id="phone" type="tel" value={form.phone} onChange={e => setForm(f => ({ ...f, phone: e.target.value }))}
-                      placeholder="+57 300 000 0000" className="h-10 bg-muted/40 border-border/80" />
+                      placeholder="+57 300 000 0000" className="h-11 rounded-full border-transparent bg-muted/50 px-4" />
                   </div>
 
                   <div className="space-y-1.5">
@@ -434,11 +431,11 @@ export function PublicProfileClient({ professional, services, availability }: Pr
                       onChange={e => setForm(f => ({ ...f, notes: e.target.value }))}
                       placeholder="¿Algo que deba saber antes de la cita?"
                       rows={3}
-                      className="w-full rounded-xl border border-input bg-muted/40 px-3 py-2.5 text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-ring resize-none"
+                      className="w-full rounded-3xl border border-transparent bg-muted/50 px-4 py-3 text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-ring resize-none"
                     />
                   </div>
 
-                  <Button type="submit" disabled={submitting} className="w-full h-11 font-semibold shadow-sm shadow-primary/20 hover:shadow-primary/35 transition-all">
+                  <Button type="submit" disabled={submitting} className="w-full h-12 rounded-full bg-gradient-to-r from-primary to-[oklch(0.34_0.16_264)] font-semibold shadow-sm shadow-primary/20 hover:opacity-90 transition-all">
                     {submitting
                       ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" />Confirmando reserva...</>
                       : "Confirmar reserva"}
@@ -448,34 +445,34 @@ export function PublicProfileClient({ professional, services, availability }: Pr
 
               {/* Resumen sticky */}
               <div className="sm:col-span-2">
-                <div className="sticky top-20 p-5 bg-primary/5 border border-primary/15 rounded-2xl space-y-4">
-                  <p className="text-xs font-semibold text-primary uppercase tracking-wider">Resumen</p>
+                <div className="sticky top-20 p-5 bg-gradient-to-br from-[oklch(0.3_0.14_264)] to-[oklch(0.17_0.08_264)] text-white rounded-3xl space-y-4">
+                  <p className="text-xs font-semibold text-white/60 uppercase tracking-wider">Resumen</p>
                   <div>
-                    <p className="font-semibold text-foreground">{selectedService.name}</p>
+                    <p className="font-semibold text-white">{selectedService.name}</p>
                     {selectedService.description && (
-                      <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{selectedService.description}</p>
+                      <p className="text-xs text-white/70 mt-0.5 line-clamp-2">{selectedService.description}</p>
                     )}
                   </div>
-                  <div className="space-y-2 text-sm border-t border-primary/10 pt-3">
-                    <div className="flex items-center gap-2 text-muted-foreground">
-                      <Calendar className="w-3.5 h-3.5 shrink-0 text-primary/60" />
+                  <div className="space-y-2 text-sm border-t border-white/15 pt-3">
+                    <div className="flex items-center gap-2 text-white/70">
+                      <Calendar className="w-3.5 h-3.5 shrink-0 text-white/60" />
                       <span>{DAYS_FULL[getDay(selectedDate)]}, {format(selectedDate, "d 'de' MMMM", { locale: es })}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-muted-foreground">
-                      <Clock className="w-3.5 h-3.5 shrink-0 text-primary/60" />
+                    <div className="flex items-center gap-2 text-white/70">
+                      <Clock className="w-3.5 h-3.5 shrink-0 text-white/60" />
                       <span>{selectedTime} · {selectedService.duration_minutes} min</span>
                     </div>
-                    <div className="flex items-center gap-2 text-muted-foreground">
-                      <User className="w-3.5 h-3.5 shrink-0 text-primary/60" />
+                    <div className="flex items-center gap-2 text-white/70">
+                      <User className="w-3.5 h-3.5 shrink-0 text-white/60" />
                       <span>{professional.name}</span>
                     </div>
                   </div>
-                  <div className="border-t border-primary/10 pt-3 flex items-center justify-between">
-                    <span className="text-sm text-muted-foreground">Total</span>
-                    <span className="text-lg font-bold text-foreground">
+                  <div className="border-t border-white/15 pt-3 flex items-center justify-between">
+                    <span className="text-sm text-white/70">Total</span>
+                    <span className="text-lg font-bold text-white">
                       {selectedService.price_cents === 0
-                        ? <span className="text-emerald-600">Gratis</span>
-                        : `$${(selectedService.price_cents / 100).toLocaleString("es-CO")}`
+                        ? <span className="text-emerald-300">Gratis</span>
+                        : formatCOP(selectedService.price_cents)
                       }
                     </span>
                   </div>
@@ -503,7 +500,7 @@ export function PublicProfileClient({ professional, services, availability }: Pr
               <span className="font-semibold text-foreground">{form.email}</span>
             </p>
 
-            <div className="mt-6 bg-card border border-border rounded-2xl p-5 text-left space-y-3">
+            <div className="mt-6 bg-muted/50 rounded-3xl p-5 text-left space-y-3">
               {[
                 { label: "Servicio", value: selectedService.name },
                 { label: "Profesional", value: professional.name },
@@ -512,7 +509,7 @@ export function PublicProfileClient({ professional, services, availability }: Pr
                 { label: "Duración", value: `${selectedService.duration_minutes} min` },
                 {
                   label: "Total",
-                  value: selectedService.price_cents === 0 ? "Gratis" : `$${(selectedService.price_cents / 100).toLocaleString("es-CO")}`
+                  value: selectedService.price_cents === 0 ? "Gratis" : formatCOP(selectedService.price_cents)
                 },
               ].map(({ label, value }) => (
                 <div key={label} className="flex justify-between items-start gap-3 text-sm">
@@ -537,6 +534,6 @@ export function PublicProfileClient({ professional, services, availability }: Pr
           </div>
         )}
       </div>
-    </main>
+    </div>
   )
 }

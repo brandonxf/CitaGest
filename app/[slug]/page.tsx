@@ -2,7 +2,7 @@ import { notFound } from "next/navigation"
 import { getProfessionalBySlug, getActiveServices, getAvailability } from "@/lib/db"
 import { PublicProfileClient } from "@/components/pro/public-profile-client"
 import Link from "next/link"
-import { Calendar } from "lucide-react"
+import { CalendarCheck } from "lucide-react"
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
@@ -29,39 +29,41 @@ export default async function ProfessionalPage({
   ])
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header minimalista — solo logo, sin botones de sesión */}
-      <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-7 h-7 bg-primary rounded-lg flex items-center justify-center shadow-sm shadow-primary/25 group-hover:shadow-primary/40 transition-shadow">
-              <Calendar className="w-3.5 h-3.5 text-primary-foreground" />
-            </div>
-            <span className="text-sm font-bold text-foreground">CitaGest</span>
+    <div className="min-h-screen bg-[oklch(0.94_0.012_255)] dark:bg-background sm:p-5">
+      <div className="mx-auto flex min-h-screen max-w-6xl flex-col gap-3 bg-card p-3 sm:min-h-[calc(100vh-2.5rem)] sm:gap-4 sm:rounded-[2rem] sm:p-4 sm:shadow-sm">
+        {/* Header — solo logo, sin botones de sesión */}
+        <header className="flex items-center justify-between rounded-3xl bg-muted/60 px-5 py-3.5">
+          <Link href="/" className="flex items-center gap-2.5">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+              <CalendarCheck className="h-5 w-5" />
+            </span>
+            <span className="text-lg font-semibold tracking-tight text-foreground">CitaGest</span>
           </Link>
           <Link
             href="/"
-            className="text-xs text-muted-foreground/60 hover:text-muted-foreground transition-colors"
+            className="rounded-full border border-primary px-4 py-2 text-xs font-medium text-primary transition-colors hover:bg-primary/5"
           >
-            ¿Eres profesional? →
+            ¿Eres profesional?
           </Link>
-        </div>
-      </header>
+        </header>
 
-      <PublicProfileClient
-        professional={professional}
-        services={services}
-        availability={availability}
-      />
+        <main className="flex-1 rounded-3xl bg-muted/60 p-3 sm:p-5">
+          <PublicProfileClient
+            professional={professional}
+            services={services}
+            availability={availability}
+          />
+        </main>
 
-      <footer className="border-t border-border/50 py-6 mt-20">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center">
-          <p className="text-xs text-muted-foreground/50">
+        <footer className="px-2 pb-1 text-center">
+          <p className="text-xs text-muted-foreground">
             Agenda gestionada con{" "}
-            <Link href="/" className="text-primary/70 hover:text-primary transition-colors font-medium">CitaGest</Link>
+            <Link href="/" className="font-medium text-primary transition-colors hover:underline">
+              CitaGest
+            </Link>
           </p>
-        </div>
-      </footer>
+        </footer>
+      </div>
     </div>
   )
 }

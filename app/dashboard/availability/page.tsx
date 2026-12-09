@@ -12,9 +12,9 @@ export default async function AvailabilityPage() {
   ])
 
   return (
-    <div>
-      <div className="mb-5">
-        <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">Disponibilidad</h1>
+    <div className="max-w-4xl mx-auto">
+      <div className="mb-8">
+        <h1 className="text-2xl font-bold text-foreground">Disponibilidad</h1>
         <p className="text-muted-foreground mt-1">
           Configura tus horarios de atención semanales
         </p>

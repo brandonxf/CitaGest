@@ -71,7 +71,7 @@ function SidebarContent({ professional }: DashboardSidebarProps) {
         <Logo />
       </div>
 
-      <nav className="flex-1 overflow-y-auto">
+      <nav className="min-h-0 flex-1 overflow-y-auto">
         <p className="px-6 pb-2 text-xs font-medium tracking-wide text-muted-foreground">MENÚ</p>
         <div className="space-y-1">
           {menu.map((item) => {
@@ -169,7 +169,7 @@ export function DashboardSidebar({ professional }: DashboardSidebarProps) {
       <div className="h-14 lg:hidden" />
 
       {/* Desktop sidebar */}
-      <aside className="sticky top-4 hidden h-[calc(100vh-2rem)] w-64 shrink-0 rounded-3xl bg-muted/60 lg:block">
+      <aside className="hidden h-full min-h-0 w-64 shrink-0 rounded-3xl bg-muted/60 lg:block">
         <SidebarContent professional={professional} />
       </aside>
     </>

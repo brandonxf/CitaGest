@@ -6,12 +6,10 @@ export default async function SettingsPage() {
   if (!professional) return null
 
   return (
-    <div className="max-w-2xl mx-auto">
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold text-foreground">Configuración</h1>
-        <p className="text-muted-foreground mt-1">
-          Personaliza tu perfil y página de reservas
-        </p>
+    <div className="space-y-5">
+      <div>
+        <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">Configuración</h1>
+        <p className="mt-1.5 text-sm text-muted-foreground">Personaliza tu perfil y página de reservas</p>
       </div>
       <ProfileSettings professional={professional} />
     </div>

@@ -2,6 +2,7 @@
 
 import { useActionState } from 'react'
 import { registerAction, type AuthState } from '@/app/actions/auth'
+import { CodeForm } from '@/components/auth/code-form'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -11,6 +12,10 @@ import { useState } from 'react'
 export function RegisterForm() {
   const [state, formAction, isPending] = useActionState<AuthState, FormData>(registerAction, {})
   const [showPassword, setShowPassword] = useState(false)
+
+  if (state.sentTo) {
+    return <CodeForm email={state.sentTo} />
+  }
 
   return (
     <form action={formAction} className="space-y-5">

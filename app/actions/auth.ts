@@ -10,10 +10,13 @@ import {
   removeAuthCookie,
   generateSlug 
 } from '@/lib/auth'
+import { CODE_TTL_MINUTES, MAX_ATTEMPTS, generateCode, hashCode } from '@/lib/verification'
+import { sendVerificationCode } from '@/lib/email'
 
 export type AuthState = {
   error?: string
   success?: boolean
+  sentTo?: string
 }
 
 export async function registerAction(
@@ -44,13 +47,77 @@ export async function registerAction(
     }
 
     const passwordHash = await hashPassword(password)
-    const slug = generateSlug(name)
+    const code = generateCode()
+    const expiresAt = new Date(Date.now() + CODE_TTL_MINUTES * 60_000).toISOString()
+
+    // Solo se permite un envío por minuto a cada correo
+    const saved = await sql`
+      INSERT INTO email_verifications (email, name, password_hash, profession, code_hash, expires_at)
+      VALUES (${email}, ${name}, ${passwordHash}, ${profession || null}, ${hashCode(email, code)}, ${expiresAt})
+      ON CONFLICT (email) DO UPDATE SET
+        name = EXCLUDED.name,
+        password_hash = EXCLUDED.password_hash,
+        profession = EXCLUDED.profession,
+        code_hash = EXCLUDED.code_hash,
+        expires_at = EXCLUDED.expires_at,
+        attempts = 0,
+        sent_at = NOW()
+      WHERE email_verifications.sent_at < NOW() - INTERVAL '1 minute'
+      RETURNING email
+    `
+
+    if (saved.length === 0) {
+      return { error: 'Ya te enviamos un código. Espera un minuto para pedir otro.' }
+    }
+
+    try {
+      await sendVerificationCode(email, name, code)
+    } catch (error) {
+      // Si el correo no salió, se puede reintentar de inmediato
+      await sql`DELETE FROM email_verifications WHERE email = ${email}`
+      throw error
+    }
+  } catch (error) {
+    console.error('Registration error:', error)
+    return { error: 'No pudimos enviar el código. Intenta de nuevo.' }
+  }
+
+  return { sentTo: email }
+}
+
+export async function verifyCodeAction(
+  _prevState: AuthState,
+  formData: FormData
+): Promise<AuthState> {
+  const email = String(formData.get('email') ?? '')
+  const code = String(formData.get('code') ?? '').replace(/\D/g, '')
+
+  if (code.length !== 6) {
+    return { error: 'Escribe los 6 dígitos del código' }
+  }
+
+  try {
+    // Cada intento se cuenta antes de comparar, para impedir adivinar el código
+    const [pending] = await sql`
+      UPDATE email_verifications SET attempts = attempts + 1
+      WHERE email = ${email} AND attempts < ${MAX_ATTEMPTS} AND expires_at > NOW()
+      RETURNING *
+    `
+
+    if (!pending) {
+      return { error: 'El código venció o superaste los intentos. Pide uno nuevo.' }
+    }
+
+    if (pending.code_hash !== hashCode(email, code)) {
+      return { error: 'Código incorrecto' }
+    }
 
     const result = await sql`
       INSERT INTO professionals (email, password_hash, name, slug, profession)
-      VALUES (${email}, ${passwordHash}, ${name}, ${slug}, ${profession || null})
+      VALUES (${email}, ${pending.password_hash}, ${pending.name}, ${generateSlug(pending.name)}, ${pending.profession})
       RETURNING id, email
     `
+    await sql`DELETE FROM email_verifications WHERE email = ${email}`
 
     const professional = result[0]
     const token = createToken({ 
@@ -60,7 +127,7 @@ export async function registerAction(
     
     await setAuthCookie(token)
   } catch (error) {
-    console.error('Registration error:', error)
+    console.error('Verification error:', error)
     return { error: 'Error al crear la cuenta. Intenta de nuevo.' }
   }
 

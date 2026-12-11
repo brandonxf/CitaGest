@@ -88,14 +88,18 @@ CitaGest está **en desarrollo activo**. El cobro de reservas con Stripe está p
    ```env
    DATABASE_URL="postgresql://usuario:contraseña@host/basededatos?sslmode=require"
    JWT_SECRET="una-cadena-larga-y-aleatoria"
+   BREVO_API_KEY="tu-api-key-de-brevo"
+   EMAIL_FROM="remitente-verificado@ejemplo.com"
    ```
 
    | Variable | Descripción |
    | --- | --- |
    | `DATABASE_URL` | Cadena de conexión de Postgres/Neon. **Obligatoria**: sin ella, las rutas que usan la base de datos devuelven error 500. |
    | `JWT_SECRET` | Secreto para firmar los tokens de sesión. Si no se define se usa un valor por defecto inseguro, así que **defínelo siempre en producción**. |
+   | `BREVO_API_KEY` | API key de [Brevo](https://www.brevo.com/) para enviar el código de registro. Sin ella, en desarrollo el código se imprime en la consola. |
+   | `EMAIL_FROM` | Correo remitente, verificado en Brevo. |
 
-3. Crea las tablas en tu base de datos. El repositorio no incluye migraciones; las tablas y columnas que espera la aplicación están definidas en los tipos de [`lib/db.ts`](lib/db.ts).
+3. Crea las tablas en tu base de datos. El repositorio no incluye migraciones; las tablas y columnas que espera la aplicación están definidas en los tipos de [`lib/db.ts`](lib/db.ts). La tabla de códigos de registro está en [`scripts/email-verifications.sql`](scripts/email-verifications.sql).
 
 4. Inicia el servidor de desarrollo:
 

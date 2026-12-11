@@ -1,14 +1,23 @@
 'use client'
 
-import { useActionState } from 'react'
+import { useActionState, useEffect, useRef, useState } from 'react'
 import { verifyCodeAction, type AuthState } from '@/app/actions/auth'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
+import { OtpInput, type OtpInputHandle } from '@/components/ui/otp-input'
 import { AlertCircle, ArrowRight, Loader2 } from 'lucide-react'
 
 export function CodeForm({ email }: { email: string }) {
   const [state, formAction, isPending] = useActionState<AuthState, FormData>(verifyCodeAction, {})
+  const field = useRef<OtpInputHandle>(null)
+  const [code, setCode] = useState('')
+  const [wrong, setWrong] = useState(false)
+
+  // Si el código falla, las casillas tiemblan en rojo y quedan vacías para reintentar
+  useEffect(() => {
+    if (!state.error) return
+    field.current?.clear()
+    setWrong(true)
+  }, [state])
 
   return (
     <form action={formAction} className="animate-slide-down space-y-5">
@@ -25,18 +34,21 @@ export function CodeForm({ email }: { email: string }) {
       </p>
 
       <input type="hidden" name="email" value={email} />
-      <div className="space-y-2">
-        <Label htmlFor="code" className="text-sm font-medium">Código</Label>
-        <Input
-          id="code" name="code" type="text"
-          inputMode="numeric" autoComplete="one-time-code" maxLength={6}
-          placeholder="000000"
-          required autoFocus disabled={isPending}
-          className="text-center text-2xl tracking-[0.5em]"
+      <input type="hidden" name="code" value={code} />
+      <div className="flex justify-center">
+        <OtpInput
+          ref={field}
+          status={wrong ? 'error' : 'idle'}
+          onChange={(value) => {
+            setCode(value)
+            if (value) setWrong(false)
+          }}
+          disabled={isPending}
+          autoFocus
         />
       </div>
 
-      <Button type="submit" size="lg" className="w-full" disabled={isPending}>
+      <Button type="submit" size="lg" className="w-full" disabled={isPending || code.length < 6}>
         {isPending ? (
           <><Loader2 className="animate-spin" />Verificando...</>
         ) : (

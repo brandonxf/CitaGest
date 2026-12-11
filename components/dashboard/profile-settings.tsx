@@ -2,12 +2,13 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { Check, Copy, ExternalLink, Link2, Phone, UserRound } from "lucide-react"
+import { Check, Copy, ExternalLink, ImageIcon, Link2, Phone, UserRound } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { updateProfile } from "@/app/actions/profile"
+import { ImageUpload } from "@/components/dashboard/image-upload"
 import { cn } from "@/lib/utils"
 
 interface Professional {
@@ -18,6 +19,9 @@ interface Professional {
   profession: string | null
   description: string | null
   phone: string | null
+  avatar_url: string | null
+  logo_url: string | null
+  banner_url: string | null
 }
 
 const FIELD = "rounded-2xl border-transparent bg-muted/60 px-4"
@@ -111,9 +115,23 @@ export function ProfileSettings({ professional }: { professional: Professional }
       {/* Vista previa y enlace */}
       <aside className="space-y-4 xl:order-2">
         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[oklch(0.5_0.19_264)] to-[oklch(0.28_0.13_264)] p-6 text-center text-white">
-          <div aria-hidden className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full border-[22px] border-white/10" />
-          <span className="relative mx-auto flex h-24 w-24 items-center justify-center rounded-3xl bg-white/15 text-3xl font-semibold ring-4 ring-white/20">
-            {initials}
+          {professional.banner_url ? (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={professional.banner_url} alt="" className="absolute inset-0 h-full w-full object-cover" />
+              {/* Oscurece la imagen para que el texto se lea */}
+              <div aria-hidden className="absolute inset-0 bg-black/50" />
+            </>
+          ) : (
+            <div aria-hidden className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full border-[22px] border-white/10" />
+          )}
+          <span className="relative mx-auto flex h-24 w-24 items-center justify-center overflow-hidden rounded-3xl bg-white/15 text-3xl font-semibold ring-4 ring-white/20">
+            {professional.avatar_url ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={professional.avatar_url} alt="" className="h-full w-full object-cover" />
+            ) : (
+              initials
+            )}
           </span>
           <p className="relative mt-4 break-words text-xl font-semibold">{form.name || "Tu nombre"}</p>
           <p className="relative text-sm text-white/80">{form.profession || "Tu profesión"}</p>
@@ -142,6 +160,16 @@ export function ProfileSettings({ professional }: { professional: Professional }
 
       {/* Formulario */}
       <div className="space-y-4 xl:col-span-2">
+        <Section icon={ImageIcon} title="Foto, logo y banner" hint="Se guardan apenas los subes">
+          <div className="grid gap-5 sm:grid-cols-2">
+            <ImageUpload kind="avatar" title="Foto de perfil" hint="Se recorta en cuadrado" current={professional.avatar_url} />
+            <ImageUpload kind="logo" title="Logo" hint="Aparece arriba en tu página" current={professional.logo_url} />
+            <div className="sm:col-span-2">
+              <ImageUpload kind="banner" title="Banner" hint="El fondo detrás de tu foto. Mejor una imagen horizontal" current={professional.banner_url} />
+            </div>
+          </div>
+        </Section>
+
         <Section icon={UserRound} title="Datos personales" hint="Así te identifican tus clientes">
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">

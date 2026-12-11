@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation"
 import {
   LayoutDashboard,
   Calendar,
+  CalendarDays,
   Clock,
   Users,
   Settings,
@@ -35,6 +36,7 @@ interface DashboardSidebarProps {
 const menu = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { name: "Reservas", href: "/dashboard/bookings", icon: Calendar },
+  { name: "Calendario", href: "/dashboard/calendar", icon: CalendarDays },
   { name: "Servicios", href: "/dashboard/services", icon: Briefcase },
   { name: "Disponibilidad", href: "/dashboard/availability", icon: Clock },
   { name: "Clientes", href: "/dashboard/clients", icon: Users },

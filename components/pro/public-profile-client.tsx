@@ -4,7 +4,7 @@ import { useState, useMemo } from "react"
 import { format, addDays, startOfDay, isBefore, isToday, addMinutes, getDay } from "date-fns"
 import { es } from "date-fns/locale"
 import { createBooking } from "@/app/actions/bookings"
-import type { Professional, Service, Availability } from "@/lib/db"
+import type { PublicProfessional, Service, Availability } from "@/lib/db"
 import {
   Clock, ChevronLeft, ChevronRight, CheckCircle2,
   User, Mail, Phone, FileText, Loader2, Calendar, AlertCircle, MapPin
@@ -42,7 +42,7 @@ function generateSlots(date: Date, availability: Availability[], durationMinutes
 type Step = "service" | "datetime" | "form" | "success"
 
 interface Props {
-  professional: Professional
+  professional: PublicProfessional
   services: Service[]
   availability: Availability[]
 }
@@ -115,8 +115,19 @@ export function PublicProfileClient({ professional, services, availability }: Pr
 
       {/* ── HERO del profesional ── */}
       <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[oklch(0.5_0.19_264)] to-[oklch(0.28_0.13_264)] p-6 text-white sm:p-10">
-        <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full border-[28px] border-white/10" />
-        <div aria-hidden className="pointer-events-none absolute -bottom-24 left-1/3 h-56 w-56 rounded-full border-[22px] border-white/5" />
+        {professional.banner_url ? (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={professional.banner_url} alt="" className="absolute inset-0 h-full w-full object-cover" />
+            {/* Oscurece la imagen para que el texto se lea */}
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/70 to-black/35" />
+          </>
+        ) : (
+          <>
+            <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full border-[28px] border-white/10" />
+            <div aria-hidden className="pointer-events-none absolute -bottom-24 left-1/3 h-56 w-56 rounded-full border-[22px] border-white/5" />
+          </>
+        )}
 
         <div className="relative flex flex-col items-start gap-6 sm:flex-row sm:items-center">
           <div className="relative shrink-0">

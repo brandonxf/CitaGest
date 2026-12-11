@@ -11,12 +11,20 @@ export type Professional = {
   profession: string | null
   description: string | null
   avatar_url: string | null
+  logo_url: string | null
+  banner_url: string | null
   phone: string | null
   timezone: string
   stripe_account_id: string | null
   created_at: string
   updated_at: string
 }
+
+// Solo lo que puede verse en la página pública (sin correo ni contraseña)
+export type PublicProfessional = Pick<
+  Professional,
+  'id' | 'name' | 'slug' | 'profession' | 'description' | 'avatar_url' | 'logo_url' | 'banner_url' | 'phone'
+>
 
 export type Service = {
   id: string

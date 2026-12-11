@@ -9,7 +9,6 @@ import { Eyebrow } from "@/components/brand/eyebrow"
 import { HeroKnot } from "@/components/brand/hero-knot"
 import { TileField } from "@/components/brand/tile-field"
 import { SiteHeader } from "@/components/landing/site-header"
-import { ScrollReveal } from "@/components/landing/scroll-reveal"
 import { BookingPageMock, DashboardMock } from "@/components/landing/mockups"
 
 const professions = [
@@ -97,7 +96,6 @@ export default function HomePage() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-background">
       <SiteHeader />
-      <ScrollReveal />
 
       <main>
         {/* ── HERO ── */}

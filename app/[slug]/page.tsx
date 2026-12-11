@@ -30,7 +30,7 @@ export default async function ProfessionalPage({
 
   return (
     <div className="min-h-screen bg-[oklch(0.94_0.012_255)] dark:bg-background sm:p-5">
-      <div className="enter-stagger mx-auto flex min-h-screen max-w-6xl flex-col gap-3 bg-card p-3 sm:min-h-[calc(100vh-2.5rem)] sm:gap-4 sm:rounded-[2rem] sm:p-4 sm:shadow-sm">
+      <div className="mx-auto flex min-h-screen max-w-6xl flex-col gap-3 bg-card p-3 sm:min-h-[calc(100vh-2.5rem)] sm:gap-4 sm:rounded-[2rem] sm:p-4 sm:shadow-sm">
         {/* Header — solo logo, sin botones de sesión */}
         <header className="flex items-center justify-between rounded-3xl bg-muted/60 px-5 py-3.5">
           <Link href="/" className="flex items-center gap-2.5">
